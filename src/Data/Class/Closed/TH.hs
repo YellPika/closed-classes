@@ -16,7 +16,7 @@ import Language.Haskell.TH.Syntax (getQ, putQ)
 
 -- | Closes all declared classes. Any instances must be given in the same quote.
 close ∷ Q [Dec] -> Q [Dec]
-close = (>>= mapM modify) where
+close = (>>= traverse modify) where
   modify ∷ Dec → Q Dec
   modify (ClassD context name tvs deps decs) = do
     let con = conT name
@@ -48,12 +48,12 @@ close = (>>= mapM modify) where
   getPrivateName name = do
     cache ← fromMaybe [] <$> getQ
     case lookup name cache of
-      Just private → return private
+      Just private → pure private
       Nothing      → do
         temp    ← newName ("_" ++ nameBase name)
         private ← newName (show temp)
         putQ ((name, private):cache)
-        return private
+        pure private
 
   conName ∷ Type → Maybe Name
   conName (ConT n)        = Just n
