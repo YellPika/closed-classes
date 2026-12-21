@@ -1,12 +1,12 @@
-{-# LANGUAGE DataKinds            #-}
-{-# LANGUAGE DefaultSignatures    #-}
-{-# LANGUAGE FlexibleContexts     #-}
-{-# LANGUAGE FlexibleInstances    #-}
-{-# LANGUAGE PolyKinds            #-}
-{-# LANGUAGE TypeApplications     #-}
-{-# LANGUAGE TypeOperators        #-}
+{-# LANGUAGE DataKinds #-}
+{-# LANGUAGE DefaultSignatures #-}
+{-# LANGUAGE FlexibleContexts #-}
+{-# LANGUAGE FlexibleInstances #-}
+{-# LANGUAGE PolyKinds #-}
+{-# LANGUAGE TypeApplications #-}
+{-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE UnicodeSyntax        #-}
+{-# LANGUAGE UnicodeSyntax #-}
 
 -- | Closed type classes are defined by adding a private field with a default
 -- implementation that requires a 'Closed' constraint. For example:
@@ -40,7 +40,7 @@
 -- To automatically generate the boilerplate, see "Data.Class.Closed.TH".
 module Data.Class.Closed (Closed) where
 
-import Data.Proxy   (Proxy (..))
+import Data.Proxy (Proxy (..))
 import GHC.TypeLits (ErrorMessage (..), TypeError)
 
 -- | 'Closed' constraints are unsatisfiable. Attempting to resolve a 'Closed'
